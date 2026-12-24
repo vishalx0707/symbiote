@@ -2,91 +2,218 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Symbiote · Vishal Kaithoju</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Symbiote Toggle</title>
+  <meta name="description" content="A dark mode toggle by Vishal Kaithoju. Tap the circle to let the symbiote spread, then tap again to pull it back.">
+  <link rel="canonical" href="https://symbiote-toggle.vercel.app/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Symbiote Toggle">
+  <meta property="og:description" content="Watch the switch from light to dark, then try it yourself.">
+  <meta property="og:url" content="https://symbiote-toggle.vercel.app/">
+  <meta property="og:image" content="https://symbiote-toggle.vercel.app/assets/two-faced.jpg">
+  <meta property="og:image:alt" content="Black tendrils sweeping across Vishal’s portfolio from light to dark">
+  <meta property="og:video" content="https://symbiote-toggle.vercel.app/assets/Venom-X-1080p60.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1920">
+  <meta property="og:video:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="./assets/geist.woff2" as="font" type="font/woff2" crossorigin>
   <style>
+    @font-face { font-family: Geist; src: url('./assets/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap }
     :root { color-scheme: light; --paper: #fff; --ink: #101010 }
-    :root[data-theme="dark"] { color-scheme: dark; --paper: #0a0a0a; --ink: #fafafa }
-    * { box-sizing: border-box }
+    :root[data-theme="dark"] { color-scheme: dark; --paper: #0a0a0a; --ink: #fff }
     body {
+      margin: 0;
       display: grid;
       place-items: center;
       min-height: 100vh;
-      min-height: 100svh;
-      margin: 0;
+      min-height: 100dvh;
       background: var(--paper);
       color: var(--ink);
-      font: 16px/1.4 Arial, sans-serif;
+      font-family: Geist, system-ui, sans-serif;
     }
-    header {
-      position: absolute;
-      inset: 0 0 auto;
-      display: flex;
-      justify-content: space-between;
-      padding: clamp(20px, 4vw, 56px);
-      font-size: 14px;
+    main {
+      display: grid;
+      --side: clamp(180px, 17vw, 236px);
+      --gap: clamp(38px, 6vw, 96px);
+      width: min(90vw, calc(min(925px, 114svh) + var(--gap) + var(--side)));
+      grid-template-columns: minmax(0, 1fr) var(--side);
+      min-height: 100dvh;
+      box-sizing: border-box;
+      grid-template-areas: "title links" "film toggle";
+      grid-template-rows: auto 1fr;
+      column-gap: var(--gap);
+      align-items: center;
+      padding: clamp(16px, 6.5svh, 64px) 0 clamp(16px, 4svh, 40px);
     }
-    a { color: inherit; text-underline-offset: 4px; text-decoration: none }
-    a:hover { text-decoration: underline }
-    main { text-align: center; padding: 80px 0 }
-    h1 {
-      font: italic 400 clamp(64px, 18vw, 216px)/1 'Times New Roman', serif;
-      letter-spacing: -.08em;
-      margin: 0 .08em .28em 0;
-    }
-    p { font-size: 15px; opacity: .76; margin: 18px auto 0 }
-    button {
-      position: relative;
+    h1 { grid-area: title; justify-self: center; font-size: clamp(26px, 2.5vw, 36px); font-weight: 580; letter-spacing: -.052em; margin: 0 }
+    .github {
+      grid-area: links;
+      justify-self: center;
       display: inline-flex;
       align-items: center;
-      width: 106px;
-      height: 56px;
+      gap: 12px;
+      min-height: 44px;
+      color: inherit;
+      font-size: 24px;
+      font-weight: 540;
+      letter-spacing: -.025em;
+      text-decoration: none;
+    }
+    .github svg { width: 1.4em; height: 1.4em }
+    .github:hover { text-decoration: underline; text-underline-offset: 4px }
+    .github:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+    video {
+      grid-area: film;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      display: block;
+      border-radius: clamp(10px, 1.35vw, 16px);
+      background: #080808;
+      outline: 1px solid #80808026;
+      outline-offset: -1px;
+    }
+    video:fullscreen { border-radius: 0 }
+    video:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+    #theme { grid-area: toggle; justify-self: center; margin: 0 }
+    @media (max-width: 760px) and (min-height: 501px), (max-width: 599px) {
+      main {
+        width: min(91vw, 570px);
+        grid-template-columns: 1fr auto;
+        grid-template-areas: "title links" ". ." "film film" "toggle toggle" ". .";
+        grid-template-rows: auto minmax(0, 12svh) auto auto 1fr;
+        gap: clamp(12px, 2.5svh, 24px) 10px;
+        padding: clamp(12px, 3svh, 24px) 0;
+      }
+      h1 { justify-self: start; font-size: clamp(21px, 6.2vw, 28px) }
+      .github { font-size: clamp(18px, 5.2vw, 22px); gap: 8px }
+      #theme { margin-block: 6px 0 }
+    }
+    @media (max-height: 500px) and (min-width: 600px) {
+      main { padding: 10px 0; --side: 155px }
+      #theme { --diameter: 46px }
+    }
+    /* The button stays legible even while the edge crosses the center. */
+    body > canvas[data-symbiote] { z-index: 1 !important }
+    #theme {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      width: var(--diameter, clamp(56px, 8vw, 64px));
+      aspect-ratio: 1;
+      box-sizing: border-box;
       border: 0;
-      padding: 5px;
-      border-radius: 40px;
-      background: var(--ink);
-      color: var(--paper);
+      border-radius: 50%;
+      padding: 0;
+      appearance: none;
+      background: #fff;
+      color: #101010;
       cursor: pointer;
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
-    button:focus-visible { outline: 2px solid var(--ink); outline-offset: 5px }
-    button::before {
-      position: absolute;
-      content: '';
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--paper);
+    /* Keep both strokes white through the last frame, including mid-sweep reversals. */
+    #theme[aria-pressed="true"], [data-theme="dark"] #theme,
+    body:has(> canvas[data-symbiote]) #theme {
+      background: #0a0a0a;
+      color: #fff;
+      box-shadow: 0 0 0 4px #0a0a0a;
     }
-    button[aria-pressed="true"]::before { transform: translateX(50px) }
-    svg { width: 22px; height: 22px; margin: 0 13px }
+    #theme:focus-visible { outline: 2px solid currentColor; outline-offset: 5px }
+    #theme svg {
+      width: 40%;
+      height: 40%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      pointer-events: none;
+    }
+    #theme .ring { position: absolute; inset: 0; width: 100%; height: 100% }
+    .ring circle, .sun *, .moon * { vector-effect: non-scaling-stroke; stroke-width: 2 }
+    #theme:not([aria-pressed="true"]) .sun, #theme[aria-pressed="true"] .moon { display: none }
     @media (prefers-reduced-motion: no-preference) {
-      button::before { transition: transform .24s cubic-bezier(.22,1,.36,1) }
+      #theme { transition: transform 180ms cubic-bezier(.22,1,.36,1) }
+      #theme:active { transform: scale(.94) }
     }
   </style>
 </head>
 <body>
-  <header>
-    <a href="https://vishalkaithoju.com/">Vishal Kaithoju ↗</a>
-    <a href="https://github.com/vishalx0707/symbiote">GitHub ↗</a>
-  </header>
   <main>
-    <h1>Symbiote</h1>
-    <button type="button" id="theme" aria-label="Dark mode">
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
-      </svg>
-      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
-        <path d="M20.7 13A9 9 0 0 1 11 3.3 9 9 0 1 0 20.7 13Z"/>
-      </svg>
+    <h1>Symbiote Toggle</h1>
+    <a class="github" href="https://github.com/vishalx0707/symbiote" aria-label="Symbiote Toggle on GitHub">
+      <svg aria-hidden="true" width="21" height="21" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+      GitHub
+    </a>
+    <video id="film" width="1920" height="1080" controls playsinline muted loop preload="none"
+      poster="./assets/two-faced.jpg" src="./assets/Venom-X-1080p60.mp4"
+      aria-label="Symbiote in action on Vishal’s portfolio, switching to dark mode and back">
+      <a href="./assets/Venom-X-1080p60.mp4">Watch the Symbiote video</a>
+    </video>
+    <!--
+      UI icons from Lucide. Brand icons from Simple Icons 13.21.0 (CC0).
+
+      ISC License
+
+      Copyright (c) 2026 Lucide Icons and Contributors
+
+      Permission to use, copy, modify, and/or distribute this software for any
+      purpose with or without fee is hereby granted, provided that the above
+      copyright notice and this permission notice appear in all copies.
+
+      THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+      WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+      MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+      ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+      WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+      ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+      OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+      Feather-derived icons (arrow-up-right, moon, search)
+
+      The MIT License (MIT) (for the icons listed above)
+
+      Copyright (c) 2013-present Cole Bemis
+
+      Permission is hereby granted, free of charge, to any person obtaining a copy
+      of this software and associated documentation files (the "Software"), to deal
+      in the Software without restriction, including without limitation the rights
+      to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+      copies of the Software, and to permit persons to whom the Software is
+      furnished to do so, subject to the following conditions:
+
+      The above copyright notice and this permission notice shall be included in all
+      copies or substantial portions of the Software.
+
+      THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+      IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+      FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+      AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+      LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+      OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+      SOFTWARE.
+    -->
+    <button type="button" aria-label="Dark mode" id="theme">
+      <svg class="ring" aria-hidden="true" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36.5"/></svg>
+      <svg class="moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+      <svg class="sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
     </button>
-    <p>Tap again to reverse the animation.</p>
   </main>
   <script type="module">
     import { symbiote } from './symbiote.js'
-    symbiote('#theme')
+    symbiote("#theme")
+    const film = document.getElementById('film')
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    function updatePlayback() {
+      film.loop = !motion.matches
+      if (motion.matches) film.pause()
+      else film.play().catch(() => {}) // Native controls remain available if autoplay is blocked.
+    }
+    updatePlayback()
+    motion.addEventListener('change', updatePlayback)
   </script>
 </body>
 </html>

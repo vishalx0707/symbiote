@@ -6,11 +6,11 @@ I made this for [my portfolio](https://vishalkaithoju.com/). Click the toggle an
 
 [![Black tendrils spread from the theme button across my portfolio, then pull back to reveal light mode.](https://raw.githubusercontent.com/vishalx0707/symbiote/main/assets/preview.gif)][video]
 
-[Live demo](https://vishalkaithoju.com/) · [Download MP4 (1080p, 60 fps)][video]
+[Try the live demo](https://symbiote-toggle.vercel.app/) · [Contribute](https://github.com/vishalx0707/symbiote/blob/main/CONTRIBUTING.md) · [Download MP4 (1080p, 60 fps)][video]
 
 [video]: https://raw.githubusercontent.com/vishalx0707/symbiote/main/assets/Venom-X-1080p60.mp4
 
-Try the sun or moon button in the top-right corner.
+Tap the moon in the demo, then tap again halfway through to reverse the transition.
 
 ## Use it on your site
 
@@ -68,14 +68,18 @@ Images, videos, and canvases keep their colors during the sweep. Add `data-symbi
 
 With reduced motion enabled, the theme switches instantly. Scrolling, resizing, or leaving the tab during the animation finishes the switch immediately.
 
-## Run and deploy the demo
+## Contributing
 
-From the repository folder, run `python3 -m http.server 3000` and open [localhost:3000](http://localhost:3000/).
+[Report a bug](https://github.com/vishalx0707/symbiote/issues/new?template=bug.yml) or [suggest an idea](https://github.com/vishalx0707/symbiote/issues/new?template=idea.yml). You can edit the docs on GitHub from your phone.
 
-To put the demo online, copy `index.html`, `symbiote.js` and `LICENSE` into the same folder on a static host. You can serve it from a subdirectory too.
+To work on the demo, clone your fork and run `npm run dev` with Node.js 24. Open [localhost:3000](http://localhost:3000), edit `symbiote.js`, and refresh. No installation is needed for this step.
 
-See [Contributing](https://github.com/vishalx0707/symbiote/blob/main/CONTRIBUTING.md) for browser tests and release instructions.
+For tests, run `npm ci`, `npm run setup`, then `npm run check`. See the [contributor guide](https://github.com/vishalx0707/symbiote/blob/main/CONTRIBUTING.md) for the file map and pull request steps.
+
+## Deploy the demo
+
+Run `npm run build` and serve `dist/` from a static host. The included Vercel configuration uses the same build and output directory.
 
 ## License
 
-The code is available under the [MIT License](https://github.com/vishalx0707/symbiote/blob/main/LICENSE). The preview GIF and video are for demonstration only.
+The code is [MIT licensed](https://github.com/vishalx0707/symbiote/blob/main/LICENSE). The preview GIF, poster and video are for demonstration only. Geist is distributed under the [SIL Open Font License](https://github.com/vishalx0707/symbiote/blob/main/assets/geist-license.txt).

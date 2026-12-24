@@ -8,7 +8,7 @@
     "type": "git",
     "url": "git+https://github.com/vishalx0707/symbiote.git"
   },
-  "homepage": "https://github.com/vishalx0707/symbiote#readme",
+  "homepage": "https://symbiote-toggle.vercel.app/",
   "bugs": "https://github.com/vishalx0707/symbiote/issues",
   "keywords": [
     "dark-mode",
@@ -37,7 +37,10 @@
   "scripts": {
     "build": "node scripts/build.js",
     "test": "node --test test/*.test.js && tsc --strict --noEmit --module nodenext test/types.ts",
-    "prepublishOnly": "npm test && npm run build"
+    "prepublishOnly": "npm test && npm run build",
+    "dev": "node scripts/dev.js",
+    "setup": "playwright install chromium",
+    "check": "npm test && npm run build && npm pack --dry-run"
   },
   "devDependencies": {
     "playwright": "^1.66.1",

@@ -1,18 +1,40 @@
 # Contributing to Symbiote
 
-Use Node.js 24 and npm. From the repository root, run the following commands.
+## Pick a starting point
+
+- [Report a bug](https://github.com/vishalx0707/symbiote/issues/new?template=bug.yml) or [suggest an idea](https://github.com/vishalx0707/symbiote/issues/new?template=idea.yml).
+- For a typo or example, open the file on GitHub, use the pencil button and propose your edit. This works from a phone.
+- For code, [fork Symbiote](https://github.com/vishalx0707/symbiote/fork) and clone your fork. Use Node.js 24 and npm.
+
+## See your change
+
+```sh
+git switch -c my-change
+npm run dev
+```
+
+Open [127.0.0.1:3000](http://127.0.0.1:3000), tap the circle and tap again to reverse. Save your edit and reload. Stop the server with Ctrl+C. No install or credentials are needed for the demo.
+
+| To change | Edit |
+| --- | --- |
+| Animation, theme state or cleanup | [symbiote.js](symbiote.js) |
+| Demo layout and controls | [index.html](index.html) |
+| Public options | [symbiote.d.ts](symbiote.d.ts) and [README](README.md) |
+| Browser behavior or type checks | [test/](test/) |
+
+## Test and submit
 
 ```sh
 npm ci
-npx playwright install chromium
-npm test
-npm run build
-npm pack --dry-run
+npm run setup
+npm run check
 ```
 
-On Linux, use `npx playwright install --with-deps chromium` if browser libraries are missing. To use an existing Chromium installation, set `CHROMIUM_PATH` to its executable path.
+Setup installs Chromium. On Linux, use `npx playwright install --with-deps chromium` if system libraries are missing. You can skip setup when `CHROMIUM_PATH` points to an existing Chromium executable. The check runs browser tests, verifies types, builds the demo and previews the npm package.
 
-Keep the browser module dependency-free and usable directly from HTML. Update the declarations and README when changing the API. Add a regression test for fixes. For visual changes, include the browser, viewport size and steps to reproduce. Test both directions, rapid clicks and reduced motion.
+Keep the browser module dependency-free. For a fix, add a small test and describe how to reproduce the original issue. For motion changes, try rapid taps, mobile and reduced motion. Please keep screenshots free of personal details.
+
+Commit your edits, push the branch to your fork and open a pull request against `vishalx0707/symbiote:main`. GitHub runs the checks and installs the package in an empty project. Docs-only edits can use those checks directly.
 
 ## Publishing from GitHub
 
